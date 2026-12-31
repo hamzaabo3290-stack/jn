@@ -1,0 +1,1706 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>عيد ميلادي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+        --bg: #000000;
+        --surface: #0b0b0d;
+        --surface-hover: #0f172a;
+        --border: #262626;
+        --blue: #006bff;
+        --blue-light: #60a5fa;
+        --blue-lighter: #93c5fd;
+        --text: #f5f5f5;
+        --text-soft: #e5e7eb;
+        --muted: #9ca3af;
+        --danger: #f87171;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        scroll-behavior: smooth;
+      }
+
+      ::selection {
+        background: rgba(0, 107, 255, 0.3);
+        color: #ffffff;
+      }
+
+      .ar {
+        font-family: var(--font-arabic);
+        direction: rtl;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Smooth slow motion system */
+      .page-enter {
+        animation: pageReveal 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .anim-fade-up {
+        animation: softFadeUp 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .anim-pop-in {
+        animation: softPopIn 1000ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .anim-video-in {
+        animation: videoFadeIn 1300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .anim-count-tick {
+        animation: countTick 1000ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .delay-1 { animation-delay: 140ms; }
+      .delay-2 { animation-delay: 280ms; }
+      .delay-3 { animation-delay: 420ms; }
+      .delay-4 { animation-delay: 560ms; }
+      .delay-5 { animation-delay: 700ms; }
+      .delay-6 { animation-delay: 840ms; }
+      .delay-7 { animation-delay: 980ms; }
+      .delay-8 { animation-delay: 1120ms; }
+
+      @keyframes pageReveal {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes softFadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes softPopIn {
+        from { opacity: 0; transform: scale(0.92) translateY(10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+
+      @keyframes videoFadeIn {
+        from { opacity: 0; transform: scale(0.97); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      @keyframes countTick {
+        0% { opacity: 0; transform: scale(0.8); }
+        30% { opacity: 1; transform: scale(1.04); }
+        100% { opacity: 0.9; transform: scale(1); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .page-enter,
+        .anim-fade-up,
+        .anim-pop-in,
+        .anim-video-in,
+        .anim-count-tick {
+          animation: none;
+        }
+        html { scroll-behavior: auto; }
+      }
+
+      /* Shared layout shells */
+      .app-root {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .welcome-section {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 24px;
+      }
+
+      .welcome-title {
+        text-align: center;
+        font-size: 1.875rem;
+        font-weight: 600;
+        color: var(--blue-light);
+        margin: 0 0 48px;
+        line-height: 1.35;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        width: 100%;
+        max-width: 1000px;
+      }
+
+      .square-btn {
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+        color: var(--blue-light);
+        transition: background-color 300ms ease-out, border-color 300ms ease-out, transform 300ms ease-out, color 200ms ease-out;
+      }
+
+      .square-btn:hover {
+        background: var(--surface-hover);
+        border-color: var(--blue);
+        transform: translateY(-4px);
+        color: var(--blue-lighter);
+      }
+
+      .square-btn:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      .square-label {
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .names-section {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 48px 24px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .names-subtitle {
+        text-align: center;
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--blue-light);
+        margin: 0 0 32px;
+        line-height: 1.45;
+      }
+
+      .names-title {
+        text-align: center;
+        font-size: 1.875rem;
+        font-weight: 600;
+        color: var(--blue-light);
+        margin: 0 0 48px;
+      }
+
+      .grid-7 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        width: 100%;
+      }
+
+      .name-label {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .page-shell {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 40px 24px;
+      }
+
+      .corner-slot {
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: flex-start;
+        z-index: 10;
+      }
+
+      .shell-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 48px;
+        text-align: center;
+        max-width: 1000px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .page-inner {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .page-h1 {
+        font-size: 2.25rem;
+        font-weight: 600;
+        color: var(--blue-light);
+        text-align: center;
+        margin: 0;
+        line-height: 1.3;
+      }
+
+      .page-body-center {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 48px 0;
+      }
+
+      .line-lg {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: var(--blue-light);
+        text-align: center;
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .line-md {
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--blue-light);
+        text-align: center;
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .back-wrap {
+        padding-top: 32px;
+        padding-bottom: 8px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .back-wrap.names-back {
+        margin-top: 48px;
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 24px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-soft);
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        font-weight: 500;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease, transform 200ms ease;
+      }
+
+      .back-btn:hover {
+        border-color: var(--blue);
+        background: var(--surface-hover);
+        color: #ffffff;
+        transform: translateX(-2px);
+      }
+
+      .back-btn:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      /* Corner photo box */
+      .photo-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .photo-placeholder {
+        width: 112px;
+        height: 112px;
+        border-radius: 6px;
+        border: 1px dashed var(--border);
+        background: var(--surface);
+        color: var(--blue-light);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        font-family: var(--font-sans);
+        font-size: 0.75rem;
+        font-weight: 500;
+        transition: border-color 300ms ease, background-color 300ms ease, color 300ms ease;
+      }
+
+      .photo-placeholder:hover {
+        border-color: var(--blue);
+        background: var(--surface-hover);
+        color: var(--blue-lighter);
+      }
+
+      .photo-placeholder:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .photo-preview {
+        position: relative;
+        display: inline-block;
+      }
+
+      .photo-preview img {
+        display: block;
+        max-width: 130px;
+        max-height: 130px;
+        width: auto;
+        height: auto;
+        border-radius: 6px;
+        object-fit: contain;
+      }
+
+      .photo-actions {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        opacity: 0;
+        transition: opacity 200ms ease;
+      }
+
+      .photo-preview:hover .photo-actions,
+      .photo-preview:focus-within .photo-actions {
+        opacity: 1;
+      }
+
+      .photo-icon-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.8);
+        border: 1px solid #374151;
+        color: var(--text-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        transition: background-color 200ms ease, color 200ms ease;
+      }
+
+      .photo-icon-btn:hover {
+        background: #000000;
+        color: #ffffff;
+      }
+
+      .photo-icon-btn.danger:hover {
+        color: var(--danger);
+      }
+
+      .error-text {
+        margin: 0;
+        font-size: 0.75rem;
+        color: var(--danger);
+        text-align: center;
+      }
+
+      .error-text.lg {
+        font-size: 0.875rem;
+      }
+
+      .hidden-input {
+        display: none;
+      }
+
+      /* Maryam circles */
+      .maryam-ready {
+        margin: 24px 0 0;
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: var(--blue-light);
+        text-align: center;
+      }
+
+      .maryam-choice-row {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        padding: 48px 0;
+      }
+
+      .circle-btn-blue {
+        width: 112px;
+        height: 112px;
+        border-radius: 9999px;
+        border: 2px solid var(--blue);
+        background: var(--surface);
+        color: var(--blue-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.5rem;
+        font-weight: 600;
+        transition: background-color 300ms ease, color 300ms ease, transform 300ms ease-out;
+      }
+
+      .circle-btn-blue:hover {
+        background: var(--blue);
+        color: #ffffff;
+        transform: scale(1.05);
+      }
+
+      .circle-btn-blue:focus-visible {
+        outline: 2px solid var(--blue-light);
+        outline-offset: 4px;
+      }
+
+      .colors-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        width: 100%;
+        max-width: 1160px;
+        place-items: center;
+      }
+
+      .color-circle {
+        width: 80px;
+        height: 80px;
+        border-radius: 9999px;
+        border: 2px solid currentColor;
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 8px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.25;
+        transition: transform 300ms ease-out;
+      }
+
+      .color-circle:hover {
+        transform: scale(1.1);
+      }
+
+      .color-circle:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 4px;
+      }
+
+      /* Pre-video page */
+      .pre-video-layout {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+      }
+
+      .pre-video-btn {
+        width: 96px;
+        height: 96px;
+        border-radius: 9999px;
+        border: 2px solid currentColor;
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 300ms ease-out;
+      }
+
+      .pre-video-btn:hover {
+        transform: scale(1.05);
+      }
+
+      .pre-video-btn svg {
+        transition: transform 200ms ease;
+      }
+
+      .pre-video-btn:hover svg {
+        transform: translateX(-4px);
+      }
+
+      .pre-video-btn:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 4px;
+      }
+
+      .pre-video-bottom {
+        margin: 0;
+        padding-bottom: 16px;
+        font-size: 1.25rem;
+        font-weight: 500;
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      /* Clean video page */
+      .video-stage {
+        flex: 1;
+        width: 100%;
+        max-width: 1024px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 0;
+        gap: 20px;
+      }
+
+      .video-container {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .clean-video {
+        max-width: 100%;
+        max-height: 75vh;
+        width: auto;
+        height: auto;
+        background: #000000;
+        display: block;
+        transition: opacity 700ms ease-out;
+      }
+
+      .countdown-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000000;
+      }
+
+      .countdown-num {
+        font-size: 3.75rem;
+        font-weight: 500;
+        line-height: 1;
+      }
+
+      .yt-frame-wrap {
+        width: 100%;
+        max-width: 768px;
+        aspect-ratio: 16 / 9;
+      }
+
+      .yt-frame-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+
+      .unmute-btn {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.8);
+        border: 1px solid #374151;
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .unmute-btn:hover {
+        background: #000000;
+      }
+
+      .upload-card {
+        width: 100%;
+        max-width: 576px;
+        border-radius: 8px;
+        border: 1px dashed currentColor;
+        background: var(--surface);
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .upload-file-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 6px;
+        background: #111827;
+        border: 1px solid #374151;
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 200ms ease;
+      }
+
+      .upload-file-btn:hover {
+        background: #1f2937;
+      }
+
+      .upload-file-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .divider-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.75rem;
+        color: #6b7280;
+      }
+
+      .divider-row span.line {
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .link-form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .link-input {
+        width: 100%;
+        padding: 10px 12px;
+        background: #000000;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+      }
+
+      .link-input:focus {
+        outline: none;
+        border-color: var(--blue-light);
+      }
+
+      .save-link-btn {
+        padding: 10px 20px;
+        border-radius: 6px;
+        border: 0;
+        background: var(--blue);
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 200ms ease;
+      }
+
+      .save-link-btn:hover {
+        background: #1d4ed8;
+      }
+
+      .save-link-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* Responsive breakpoints */
+      @media (min-width: 640px) {
+        .welcome-title { font-size: 2.25rem; }
+        .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+        .square-btn { padding: 24px; }
+        .square-label { font-size: 1.25rem; }
+        .names-subtitle { font-size: 1.5rem; }
+        .names-title { font-size: 2.25rem; }
+        .grid-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .corner-slot {
+          margin-bottom: 0;
+          position: absolute;
+          top: 32px;
+          left: 32px;
+        }
+        .shell-content { padding-top: 64px; }
+        .page-h1 { font-size: 3rem; }
+        .line-lg { font-size: 1.875rem; }
+        .line-md { font-size: 1.5rem; }
+        .photo-placeholder { width: 128px; height: 128px; }
+        .photo-preview img { max-width: 150px; max-height: 150px; }
+        .maryam-ready { font-size: 1.875rem; }
+        .maryam-choice-row { gap: 48px; }
+        .circle-btn-blue { width: 128px; height: 128px; }
+        .colors-grid { gap: 24px; }
+        .color-circle { width: 96px; height: 96px; font-size: 1.125rem; }
+        .pre-video-btn { width: 112px; height: 112px; }
+        .pre-video-bottom { font-size: 1.5rem; }
+        .countdown-num { font-size: 4.5rem; }
+        .link-form { flex-direction: row; }
+      }
+
+      @media (min-width: 1024px) {
+        .welcome-section,
+        .names-section,
+        .page-shell {
+          padding-left: 40px;
+          padding-right: 40px;
+        }
+        .grid-4 { gap: 32px; }
+        .square-label { font-size: 1.5rem; }
+        .grid-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 20px; }
+        .corner-slot { top: 40px; left: 40px; }
+        .photo-placeholder { width: 176px; height: 176px; }
+        .photo-preview img { max-width: 210px; max-height: 210px; }
+        .colors-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+        .color-circle { width: 112px; height: 112px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app" class="app-root"></main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // ---------- Data ----------
+        const WELCOME_SQUARES = [
+          { id: 1, path: '/section/1', label: 'ماكو مناسبة', delay: 'delay-1' },
+          { id: 2, path: '/section/2', label: 'لكيت الرابط مشمور', delay: 'delay-2' },
+          { id: 3, path: '/home', label: 'عيد ميلادي', delay: 'delay-3' },
+          { id: 4, path: '/section/4', label: 'شمدريك اني بنية؟', delay: 'delay-4' },
+        ];
+
+        const SECTION_PAGES = {
+          '/section/1': {
+            title: 'ماكو مناسبة',
+            photoKey: 'section-1',
+            lines: [
+              { text: 'ليش تجذبين ؟', cls: 'line-lg delay-2' },
+              { text: 'درجعي للصفحة الرئيسية', cls: 'line-md delay-3' },
+            ],
+          },
+          '/section/2': {
+            title: 'لكيت الرابط مشمور',
+            photoKey: 'section-2',
+            lines: [
+              { text: 'باع الجذب باع', cls: 'line-lg delay-2' },
+              { text: 'دمشي رجعي للصفحة الرئيسية', cls: 'line-md delay-3' },
+            ],
+          },
+          '/section/4': {
+            title: 'شمدريك اني بنية؟',
+            photoKey: 'section-4',
+            lines: [
+              { text: 'هم صدك شلون عرفت ؟', cls: 'line-lg delay-2' },
+              { text: 'خو إنت حالفة ما تروحين للخانة مال عيد ميلاد', cls: 'line-md delay-3' },
+            ],
+          },
+        };
+
+        const SQUARE_PAGES = [
+          { id: 1, name: 'زهراء', path: '/page/1' },
+          { id: 2, name: 'ريم', path: '/page/2' },
+          { id: 3, name: 'سارة', path: '/page/3' },
+          { id: 4, name: 'مريم', path: '/page/4' },
+          { id: 5, name: 'فاطمة', path: '/page/5' },
+          { id: 6, name: 'فرح', path: '/page/6' },
+          { id: 7, name: 'دانية', path: '/page/7' },
+        ];
+
+        const NAME_PAGES = {
+          '/page/1': {
+            title: 'زهراء',
+            photoKey: 'name-1',
+            lines: [
+              { text: 'ما تبطلين جذب؟', cls: 'line-lg delay-2' },
+              { text: 'درجعي و اختاري اسمج', cls: 'line-md delay-3' },
+            ],
+          },
+          '/page/2': {
+            title: 'ريم',
+            photoKey: 'name-2',
+            lines: [
+              { text: 'بس اريد اعرف من شوكت اسمج ريم', cls: 'line-lg delay-2' },
+              { text: 'اختاري اسمج عاد', cls: 'line-md delay-3' },
+            ],
+          },
+          '/page/3': {
+            title: 'سارة',
+            photoKey: 'name-3',
+            lines: [{ text: 'بس لا ناذرةً ما تختارين اسمج؟', cls: 'line-lg delay-2' }],
+          },
+          '/page/5': {
+            title: 'فاطمة',
+            photoKey: 'name-5',
+            lines: [
+              { text: 'يلهوووويييييييييي', cls: 'line-lg delay-2' },
+              { text: 'شوكت حتختارين اسمج؟', cls: 'line-md delay-3' },
+            ],
+          },
+          '/page/6': {
+            title: 'فرح',
+            photoKey: 'name-6',
+            lines: [{ text: 'لج بابا كافي كافييييي ما مليتييي؟', cls: 'line-lg delay-2' }],
+          },
+          '/page/7': {
+            title: 'دانية',
+            photoKey: 'name-7',
+            lines: [{ text: 'كملتي؟ ديلة رجعي و اختاري اسمج', cls: 'line-lg delay-2' }],
+          },
+        };
+
+        const MARYAM_CHOICES = [
+          { id: 1, path: '/page/4/choice/1', label: 'جويتي', color: '#00C0FF' },
+          { id: 2, path: '/page/4/choice/2', label: 'اخضر', color: '#00FF0E' },
+          { id: 3, path: '/page/4/choice/3', label: 'فيروزي', color: '#00FFCD' },
+          { id: 4, path: '/page/4/choice/4', label: 'نيلي', color: '#1E00FF' },
+          { id: 5, path: '/page/4/choice/5', label: 'وردي', color: '#9C00FF' },
+          { id: 6, path: '/page/4/choice/6', label: 'اصفر', color: '#F5FF00' },
+          { id: 7, path: '/page/4/choice/7', label: 'احمر', color: '#FF0003' },
+          { id: 8, path: '/page/4/choice/8', label: 'برتقالي', color: '#FF7400' },
+        ];
+
+        const MARYAM_CHOICE_MAP = Object.fromEntries(
+          MARYAM_CHOICES.map((c) => [c.path, c]),
+        );
+
+        // ---------- IndexedDB Stores ----------
+        function openDb(name, storeName) {
+          return new Promise((resolve, reject) => {
+            const req = indexedDB.open(name, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(storeName)) {
+                db.createObjectStore(storeName);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error || new Error('Could not open storage'));
+          });
+        }
+
+        async function idbGet(dbName, storeName, key) {
+          const db = await openDb(dbName, storeName);
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).get(key);
+            req.onsuccess = () => resolve(req.result ?? null);
+            req.onerror = () => reject(req.error || new Error('Failed to load'));
+            tx.oncomplete = () => db.close();
+          });
+        }
+
+        async function idbPut(dbName, storeName, key, value) {
+          const db = await openDb(dbName, storeName);
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readwrite');
+            const req = tx.objectStore(storeName).put(value, key);
+            req.onsuccess = () => resolve(value);
+            req.onerror = () => reject(req.error || new Error('Failed to save'));
+            tx.oncomplete = () => db.close();
+          });
+        }
+
+        async function idbDelete(dbName, storeName, key) {
+          const db = await openDb(dbName, storeName);
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readwrite');
+            const req = tx.objectStore(storeName).delete(key);
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error || new Error('Failed to delete'));
+            tx.oncomplete = () => db.close();
+          });
+        }
+
+        function getYouTubeEmbedUrl(rawUrl) {
+          try {
+            const parsed = new URL(rawUrl);
+            if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+            const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+            let videoId = null;
+            if (host === 'youtu.be') {
+              videoId = parsed.pathname.slice(1).split('/')[0] || null;
+            } else if (host === 'youtube.com' || host === 'm.youtube.com') {
+              if (parsed.pathname === '/watch') {
+                videoId = parsed.searchParams.get('v');
+              } else if (parsed.pathname.startsWith('/shorts/')) {
+                videoId = parsed.pathname.split('/')[2] || null;
+              } else if (parsed.pathname.startsWith('/embed/')) {
+                videoId = parsed.pathname.split('/')[2] || null;
+              }
+            }
+            if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+              return 'https://www.youtube.com/embed/' + videoId;
+            }
+            return null;
+          } catch {
+            return null;
+          }
+        }
+
+        function isSafeHttpUrl(rawUrl) {
+          try {
+            const parsed = new URL(rawUrl.trim());
+            return parsed.protocol === 'https:' || parsed.protocol === 'http:'
+              ? parsed.toString()
+              : null;
+          } catch {
+            return null;
+          }
+        }
+
+        // ---------- Icons ----------
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        function makeIcon(paths, size = 16, strokeWidth = 2) {
+          const svg = document.createElementNS(SVG_NS, 'svg');
+          svg.setAttribute('width', String(size));
+          svg.setAttribute('height', String(size));
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', String(strokeWidth));
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('aria-hidden', 'true');
+          paths.forEach(([tag, attrs]) => {
+            const node = document.createElementNS(SVG_NS, tag);
+            Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+            svg.appendChild(node);
+          });
+          return svg;
+        }
+
+        const iconArrowLeft = (size = 16) =>
+          makeIcon([['path', { d: 'm12 19-7-7 7-7' }], ['path', { d: 'M19 12H5' }]], size);
+        const iconUpload = (size = 14) =>
+          makeIcon(
+            [
+              ['path', { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' }],
+              ['polyline', { points: '17 8 12 3 7 8' }],
+              ['line', { x1: '12', x2: '12', y1: '3', y2: '15' }],
+            ],
+            size,
+          );
+        const iconTrash = (size = 14) =>
+          makeIcon(
+            [
+              ['path', { d: 'M3 6h18' }],
+              ['path', { d: 'M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6' }],
+              ['path', { d: 'M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2' }],
+            ],
+            size,
+          );
+        const iconImagePlus = (size = 24) =>
+          makeIcon(
+            [
+              ['path', { d: 'M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7' }],
+              ['line', { x1: '16', x2: '22', y1: '5', y2: '5' }],
+              ['line', { x1: '19', x2: '19', y1: '2', y2: '8' }],
+              ['circle', { cx: '9', cy: '9', r: '2' }],
+              ['path', { d: 'm21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21' }],
+            ],
+            size,
+            1.5,
+          );
+        const iconVideo = (size = 40) =>
+          makeIcon(
+            [
+              ['path', { d: 'm16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5' }],
+              ['rect', { x: '2', y: '6', width: '14', height: '12', rx: '2' }],
+            ],
+            size,
+            1.5,
+          );
+        const iconVolume = (size = 16) =>
+          makeIcon(
+            [
+              ['path', { d: 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z' }],
+              ['path', { d: 'M16 9a5 5 0 0 1 0 6' }],
+              ['path', { d: 'M19.364 18.364a9 9 0 0 0 0-12.728' }],
+            ],
+            size,
+          );
+
+        // ---------- Helpers ----------
+        function el(tag, className, text) {
+          const node = document.createElement(tag);
+          if (className) node.className = className;
+          if (text !== undefined) node.textContent = text;
+          return node;
+        }
+
+        const appRoot = document.getElementById('app');
+        let cleanupFns = [];
+
+        function runCleanups() {
+          cleanupFns.forEach((fn) => {
+            try {
+              fn();
+            } catch {}
+          });
+          cleanupFns = [];
+        }
+
+        function getRoute() {
+          const hash = window.location.hash.replace(/^#/, '');
+          return hash && hash.startsWith('/') ? hash : '/';
+        }
+
+        function navigate(path) {
+          if (window.location.hash === '#' + path) {
+            render();
+            return;
+          }
+          window.location.hash = path;
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        function makeBackButton(targetPath, extraWrapClass = '') {
+          const wrap = el('div', 'back-wrap ' + extraWrapClass);
+          const btn = el('button', 'back-btn');
+          btn.type = 'button';
+          btn.appendChild(iconArrowLeft(16));
+          btn.appendChild(el('span', '', 'Back'));
+          btn.addEventListener('click', () => navigate(targetPath));
+          wrap.appendChild(btn);
+          return wrap;
+        }
+
+        function makeCornerPhoto(storageKey) {
+          const wrap = el('div', 'photo-wrap');
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.accept = 'image/*';
+          input.className = 'hidden-input';
+          input.setAttribute('aria-label', 'Choose photo file');
+          wrap.appendChild(input);
+
+          const slot = el('div');
+          const err = el('p', 'error-text');
+          err.setAttribute('role', 'alert');
+          err.style.display = 'none';
+          wrap.appendChild(slot);
+          wrap.appendChild(err);
+
+          let currentUrl = null;
+          let active = true;
+
+          cleanupFns.push(() => {
+            active = false;
+            if (currentUrl) {
+              URL.revokeObjectURL(currentUrl);
+              currentUrl = null;
+            }
+          });
+
+          function showError(msg) {
+            err.textContent = msg || '';
+            err.style.display = msg ? 'block' : 'none';
+          }
+
+          function renderPhoto(entry) {
+            if (!active) return;
+            if (currentUrl) {
+              URL.revokeObjectURL(currentUrl);
+              currentUrl = null;
+            }
+            slot.innerHTML = '';
+
+            if (entry && entry.blob) {
+              currentUrl = URL.createObjectURL(entry.blob);
+              const box = el('div', 'anim-pop-in delay-1 photo-preview');
+              const img = document.createElement('img');
+              img.src = currentUrl;
+              img.alt = 'Section photo';
+              box.appendChild(img);
+
+              const actions = el('div', 'photo-actions');
+              const changeBtn = el('button', 'photo-icon-btn');
+              changeBtn.type = 'button';
+              changeBtn.title = 'Change photo';
+              changeBtn.setAttribute('aria-label', 'Change photo');
+              changeBtn.appendChild(iconUpload(14));
+              changeBtn.addEventListener('click', () => input.click());
+
+              const removeBtn = el('button', 'photo-icon-btn danger');
+              removeBtn.type = 'button';
+              removeBtn.title = 'Remove photo';
+              removeBtn.setAttribute('aria-label', 'Remove photo');
+              removeBtn.appendChild(iconTrash(14));
+              removeBtn.addEventListener('click', async () => {
+                showError('');
+                try {
+                  await idbDelete('section_photos_db', 'photos', storageKey);
+                  renderPhoto(null);
+                } catch {
+                  showError('Could not remove photo.');
+                }
+              });
+
+              actions.appendChild(changeBtn);
+              actions.appendChild(removeBtn);
+              box.appendChild(actions);
+              slot.appendChild(box);
+            } else {
+              const btn = el('button', 'anim-pop-in delay-1 photo-placeholder');
+              btn.type = 'button';
+              btn.appendChild(iconImagePlus(24));
+              btn.appendChild(el('span', '', 'Add photo'));
+              btn.addEventListener('click', () => input.click());
+              slot.appendChild(btn);
+            }
+          }
+
+          input.addEventListener('change', async () => {
+            const file = input.files && input.files[0];
+            input.value = '';
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+              showError('Choose an image file.');
+              return;
+            }
+            showError('');
+            try {
+              const entry = {
+                blob: file,
+                fileName: file.name,
+                mimeType: file.type || 'image/jpeg',
+                updatedAt: Date.now(),
+              };
+              await idbPut('section_photos_db', 'photos', storageKey, entry);
+              renderPhoto(entry);
+            } catch {
+              showError('Could not save photo.');
+            }
+          });
+
+          idbGet('section_photos_db', 'photos', storageKey)
+            .then((entry) => renderPhoto(entry))
+            .catch(() => renderPhoto(null));
+
+          return wrap;
+        }
+
+        function wrapInShell(content, backTarget, photoKey) {
+          const section = el('section', 'page-enter page-shell');
+          if (photoKey) {
+            const corner = el('div', 'corner-slot');
+            corner.appendChild(makeCornerPhoto(photoKey));
+            section.appendChild(corner);
+          }
+          const body = el('div', 'shell-content');
+          body.appendChild(content);
+          section.appendChild(body);
+          section.appendChild(makeBackButton(backTarget, 'anim-fade-up delay-4'));
+          return section;
+        }
+
+        // ---------- Views ----------
+        function renderWelcome() {
+          const section = el('section', 'page-enter welcome-section');
+          section.setAttribute('aria-label', 'Main choices');
+
+          const h1 = el('h1', 'anim-fade-up ar welcome-title', 'بأي مناسبة وصل ألج هذا الرابط؟');
+          section.appendChild(h1);
+
+          const grid = el('div', 'grid-4');
+          WELCOME_SQUARES.forEach((sq) => {
+            const btn = el('button', `anim-pop-in ${sq.delay} square-btn`);
+            btn.type = 'button';
+            btn.appendChild(el('span', 'ar square-label', sq.label));
+            btn.addEventListener('click', () => navigate(sq.path));
+            grid.appendChild(btn);
+          });
+          section.appendChild(grid);
+          return section;
+        }
+
+        function renderNamesHome() {
+          const section = el('section', 'page-enter names-section');
+          section.setAttribute('aria-label', 'Main sections');
+
+          section.appendChild(
+            el(
+              'p',
+              'anim-fade-up ar names-subtitle',
+              'يا الله اللهم صلي على محمد و اخيرا طبت المحروسة',
+            ),
+          );
+          section.appendChild(el('h1', 'anim-fade-up delay-1 ar names-title', 'شنو أسمج؟'));
+
+          const grid = el('div', 'grid-7');
+          SQUARE_PAGES.forEach((page, i) => {
+            const btn = el('button', `anim-pop-in delay-${Math.min(i + 1, 7)} square-btn`);
+            btn.type = 'button';
+            btn.appendChild(el('span', 'ar name-label', page.name));
+            btn.addEventListener('click', () => navigate(page.path));
+            grid.appendChild(btn);
+          });
+          section.appendChild(grid);
+          section.appendChild(makeBackButton('/', 'names-back anim-fade-up delay-8'));
+          return section;
+        }
+
+        function renderSimplePage(config, backTarget) {
+          const inner = el('div', 'page-inner');
+          inner.appendChild(el('h1', 'anim-fade-up ar page-h1', config.title));
+
+          const center = el('div', 'page-body-center');
+          config.lines.forEach((line) => {
+            center.appendChild(el('p', `anim-fade-up ar ${line.cls}`, line.text));
+          });
+          inner.appendChild(center);
+          return wrapInShell(inner, backTarget, config.photoKey);
+        }
+
+        function renderMaryamPage() {
+          const inner = el('div', 'page-inner');
+          inner.appendChild(el('h1', 'anim-fade-up ar page-h1', 'مريم'));
+          inner.appendChild(el('p', 'anim-fade-up delay-1 ar maryam-ready', 'مستعدة؟'));
+
+          const row = el('div', 'maryam-choice-row');
+          [
+            { text: 'بلى', delay: 'delay-2' },
+            { text: 'أي', delay: 'delay-3' },
+          ].forEach((opt) => {
+            const btn = el('button', `anim-pop-in ${opt.delay} ar circle-btn-blue`, opt.text);
+            btn.type = 'button';
+            btn.addEventListener('click', () => navigate('/page/4/next'));
+            row.appendChild(btn);
+          });
+
+          inner.appendChild(row);
+          return wrapInShell(inner, '/home', 'name-4');
+        }
+
+        function renderMaryamNextPage() {
+          const inner = el('div', 'page-inner');
+          inner.appendChild(
+            el('h1', 'anim-fade-up ar page-h1', 'اختاري لون من الالوان'),
+          );
+
+          const wrap = el('div', 'page-body-center');
+          wrap.style.width = '100%';
+          const grid = el('div', 'colors-grid');
+
+          MARYAM_CHOICES.forEach((choice, i) => {
+            const btn = el('button', `anim-pop-in delay-${Math.min(i + 1, 8)} ar color-circle`, choice.label);
+            btn.type = 'button';
+            btn.style.color = choice.color;
+            btn.style.borderColor = choice.color;
+            btn.setAttribute('aria-label', choice.label);
+            btn.addEventListener('click', () => navigate(choice.path));
+            grid.appendChild(btn);
+          });
+
+          wrap.appendChild(grid);
+          inner.appendChild(wrap);
+          return wrapInShell(inner, '/page/4', 'maryam-next');
+        }
+
+        function renderPreVideoPage(choice) {
+          const inner = el('div', 'pre-video-layout');
+
+          const h1 = el('h1', 'anim-fade-up ar page-h1', 'مستعدة؟');
+          h1.style.color = choice.color;
+          inner.appendChild(h1);
+
+          const mid = el('div', 'page-body-center');
+          mid.style.padding = '24px 0';
+          const btn = el('button', 'anim-pop-in delay-2 pre-video-btn');
+          btn.type = 'button';
+          btn.style.color = choice.color;
+          btn.style.borderColor = choice.color;
+          btn.setAttribute('aria-label', 'Open video page');
+          btn.appendChild(iconArrowLeft(24));
+          btn.addEventListener('click', () => navigate(choice.path + '/video'));
+          mid.appendChild(btn);
+          inner.appendChild(mid);
+
+          const bottom = el(
+            'p',
+            'anim-fade-up delay-3 ar pre-video-bottom',
+            'بعد ما تضغطين الدكمة غمضي عينج و حسبي ل3',
+          );
+          bottom.style.color = choice.color;
+          inner.appendChild(bottom);
+
+          return wrapInShell(inner, '/page/4/next');
+        }
+
+        function renderVideoPage(choice) {
+          const storageKey = 'circle-' + choice.id;
+          const inner = el('div', 'page-inner');
+          const stage = el('div', 'video-stage');
+          const err = el('p', 'error-text lg');
+          err.setAttribute('role', 'alert');
+          err.style.display = 'none';
+
+          const fileInput = document.createElement('input');
+          fileInput.type = 'file';
+          fileInput.accept = 'video/*';
+          fileInput.className = 'hidden-input';
+          fileInput.setAttribute('aria-label', 'Choose video file');
+          inner.appendChild(fileInput);
+          inner.appendChild(stage);
+          stage.appendChild(err);
+
+          let active = true;
+          let currentObjectUrl = null;
+          let countdownTimer = null;
+
+          cleanupFns.push(() => {
+            active = false;
+            if (countdownTimer) {
+              clearInterval(countdownTimer);
+              countdownTimer = null;
+            }
+            if (currentObjectUrl) {
+              URL.revokeObjectURL(currentObjectUrl);
+              currentObjectUrl = null;
+            }
+          });
+
+          function showError(msg) {
+            err.textContent = msg || '';
+            err.style.display = msg ? 'block' : 'none';
+          }
+
+          function clearStage() {
+            stage.innerHTML = '';
+            stage.appendChild(err);
+          }
+
+          function renderUploadCard() {
+            clearStage();
+            const card = el('div', 'anim-pop-in upload-card');
+            card.style.borderColor = choice.color;
+            const iconWrap = el('div');
+            iconWrap.style.color = choice.color;
+            iconWrap.appendChild(iconVideo(40));
+            card.appendChild(iconWrap);
+
+            const uploadBtn = el('button', 'upload-file-btn');
+            uploadBtn.type = 'button';
+            uploadBtn.appendChild(iconUpload(16));
+            uploadBtn.appendChild(el('span', '', 'Upload video file'));
+            uploadBtn.addEventListener('click', () => fileInput.click());
+            card.appendChild(uploadBtn);
+
+            const div = el('div', 'divider-row');
+            div.appendChild(el('span', 'line'));
+            div.appendChild(el('span', '', 'or paste link'));
+            div.appendChild(el('span', 'line'));
+            card.appendChild(div);
+
+            const form = el('form', 'link-form');
+            const input = document.createElement('input');
+            input.type = 'url';
+            input.className = 'link-input';
+            input.placeholder = 'https://youtube.com/... or .mp4 link';
+            const saveBtn = el('button', 'save-link-btn', 'Save link');
+            saveBtn.type = 'submit';
+            saveBtn.disabled = true;
+            input.addEventListener('input', () => {
+              saveBtn.disabled = !input.value.trim();
+            });
+            form.addEventListener('submit', async (e) => {
+              e.preventDefault();
+              const safeUrl = isSafeHttpUrl(input.value);
+              if (!safeUrl) {
+                showError('Please enter a valid http:// or https:// video or YouTube link.');
+                return;
+              }
+              showError('');
+              try {
+                const entry = { type: 'url', url: safeUrl, updatedAt: Date.now() };
+                await idbPut('maryam_color_videos_db', 'videos', storageKey, entry);
+                renderStoredVideo(entry, false);
+              } catch {
+                showError('Could not save video link.');
+              }
+            });
+            form.appendChild(input);
+            form.appendChild(saveBtn);
+            card.appendChild(form);
+            stage.insertBefore(card, err);
+          }
+
+          function makeCountdown(num) {
+            const span = el('span', 'anim-count-tick mono countdown-num', String(num));
+            span.style.color = choice.color;
+            span.setAttribute('aria-live', 'polite');
+            return span;
+          }
+
+          function renderStoredVideo(entry, runCountdown) {
+            if (!active) return;
+            if (countdownTimer) {
+              clearInterval(countdownTimer);
+              countdownTimer = null;
+            }
+            if (currentObjectUrl) {
+              URL.revokeObjectURL(currentObjectUrl);
+              currentObjectUrl = null;
+            }
+            clearStage();
+
+            const container = el('div', 'video-container');
+            stage.insertBefore(container, err);
+
+            const ytEmbed = entry.type === 'url' ? getYouTubeEmbedUrl(entry.url) : null;
+            let seconds = runCountdown ? 3 : 0;
+
+            if (ytEmbed) {
+              const mountYt = () => {
+                container.innerHTML = '';
+                const wrap = el('div', 'anim-video-in yt-frame-wrap');
+                const iframe = document.createElement('iframe');
+                iframe.src =
+                  ytEmbed + '?autoplay=1&controls=0&modestbranding=1&rel=0&playsinline=1';
+                iframe.title = 'Video ' + choice.id;
+                iframe.allow =
+                  'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                wrap.appendChild(iframe);
+                container.appendChild(wrap);
+              };
+
+              if (seconds > 0) {
+                container.style.minHeight = '220px';
+                container.appendChild(makeCountdown(seconds));
+                countdownTimer = setInterval(() => {
+                  if (!active) return;
+                  seconds -= 1;
+                  if (seconds <= 0) {
+                    clearInterval(countdownTimer);
+                    countdownTimer = null;
+                    container.style.minHeight = '';
+                    mountYt();
+                  } else {
+                    container.innerHTML = '';
+                    container.appendChild(makeCountdown(seconds));
+                  }
+                }, 1000);
+              } else {
+                mountYt();
+              }
+              return;
+            }
+
+            let src = null;
+            if (entry.type === 'file' && entry.blob) {
+              currentObjectUrl = URL.createObjectURL(entry.blob);
+              src = currentObjectUrl;
+            } else if (entry.type === 'url') {
+              src = isSafeHttpUrl(entry.url);
+            }
+            if (!src) {
+              renderUploadCard();
+              return;
+            }
+
+            const video = document.createElement('video');
+            video.src = src;
+            video.playsInline = true;
+            video.preload = 'auto';
+            video.className = 'clean-video';
+            video.style.opacity = seconds > 0 ? '0' : '1';
+            container.appendChild(video);
+
+            function startPlayback() {
+              video.style.opacity = '1';
+              video.classList.add('anim-video-in');
+              const p = video.play();
+              if (p !== undefined) {
+                p.catch(() => {
+                  video.muted = true;
+                  const unmuteBtn = el('button', 'anim-fade-up unmute-btn');
+                  unmuteBtn.type = 'button';
+                  unmuteBtn.appendChild(iconVolume(16));
+                  unmuteBtn.appendChild(el('span', '', 'Unmute'));
+                  unmuteBtn.addEventListener('click', () => {
+                    video.muted = false;
+                    unmuteBtn.remove();
+                    video.play().catch(() => {});
+                  });
+                  container.appendChild(unmuteBtn);
+                  video.play().catch(() => {});
+                });
+              }
+            }
+
+            if (seconds > 0) {
+              const overlay = el('div', 'countdown-overlay');
+              overlay.appendChild(makeCountdown(seconds));
+              container.appendChild(overlay);
+              countdownTimer = setInterval(() => {
+                if (!active) return;
+                seconds -= 1;
+                if (seconds <= 0) {
+                  clearInterval(countdownTimer);
+                  countdownTimer = null;
+                  overlay.remove();
+                  startPlayback();
+                } else {
+                  overlay.innerHTML = '';
+                  overlay.appendChild(makeCountdown(seconds));
+                }
+              }, 1000);
+            } else {
+              startPlayback();
+            }
+          }
+
+          fileInput.addEventListener('change', async () => {
+            const file = fileInput.files && fileInput.files[0];
+            fileInput.value = '';
+            if (!file) return;
+            if (!file.type.startsWith('video/')) {
+              showError('Please choose a valid video file.');
+              return;
+            }
+            showError('');
+            try {
+              const entry = {
+                type: 'file',
+                blob: file,
+                fileName: file.name,
+                mimeType: file.type || 'video/mp4',
+                updatedAt: Date.now(),
+              };
+              await idbPut('maryam_color_videos_db', 'videos', storageKey, entry);
+              renderStoredVideo(entry, false);
+            } catch {
+              showError('Could not save this video in your browser storage.');
+            }
+          });
+
+          const loadingEl = el('div', '', 'Loading...');
+          loadingEl.style.padding = '80px 0';
+          loadingEl.style.color = '#9ca3af';
+          loadingEl.style.fontSize = '0.875rem';
+          stage.insertBefore(loadingEl, err);
+
+          idbGet('maryam_color_videos_db', 'videos', storageKey)
+            .then((entry) => {
+              if (!active) return;
+              if (entry) {
+                renderStoredVideo(entry, true);
+              } else {
+                renderUploadCard();
+              }
+            })
+            .catch(() => {
+              if (!active) return;
+              showError('Could not load saved video.');
+              renderUploadCard();
+            });
+
+          return wrapInShell(inner, choice.path);
+        }
+
+        // ---------- Router ----------
+        function render() {
+          runCleanups();
+          const path = getRoute();
+          appRoot.innerHTML = '';
+
+          if (path === '/') {
+            appRoot.appendChild(renderWelcome());
+          } else if (path === '/home') {
+            appRoot.appendChild(renderNamesHome());
+          } else if (SECTION_PAGES[path]) {
+            appRoot.appendChild(renderSimplePage(SECTION_PAGES[path], '/'));
+          } else if (path === '/page/4') {
+            appRoot.appendChild(renderMaryamPage());
+          } else if (path === '/page/4/next') {
+            appRoot.appendChild(renderMaryamNextPage());
+          } else if (NAME_PAGES[path]) {
+            appRoot.appendChild(renderSimplePage(NAME_PAGES[path], '/home'));
+          } else if (MARYAM_CHOICE_MAP[path]) {
+            appRoot.appendChild(renderPreVideoPage(MARYAM_CHOICE_MAP[path]));
+          } else if (path.endsWith('/video')) {
+            const base = path.slice(0, -'/video'.length);
+            if (MARYAM_CHOICE_MAP[base]) {
+              appRoot.appendChild(renderVideoPage(MARYAM_CHOICE_MAP[base]));
+            } else {
+              appRoot.appendChild(renderWelcome());
+            }
+          } else {
+            appRoot.appendChild(renderWelcome());
+          }
+        }
+
+        window.addEventListener('hashchange', render);
+        render();
+      })();
+    </script>
+  </body>
+</html>
